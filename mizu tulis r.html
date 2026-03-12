@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Animasi Kanji Mizu - Presisi Koneksi 1, 3, 4</title>
+    <style>
+        /* Tampilan minimalis: background putih polos, tanpa tombol, looping */
+        body { 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background-color: #ffffff; 
+            margin: 0;
+            overflow: hidden;
+        }
+
+        svg { 
+            width: 400px; 
+            height: 400px; 
+        }
+
+        path { 
+            fill: none; 
+            stroke: #000000; /* Hitam pekat */
+            stroke-width: 5; 
+            stroke-linecap: round; 
+            stroke-linejoin: round; 
+        }
+        
+        /* Gaya angka: kecil (7px) dan diletakkan di area bersih agar terlihat jelas */
+        text { 
+            font-size: 7px; 
+            font-weight: bold; 
+            fill: #000000; 
+            opacity: 0; 
+            transition: opacity 0.3s; 
+            font-family: Arial, sans-serif;
+        }
+
+        .show-num { opacity: 1; }
+    </style>
+</head>
+<body>
+
+    <svg viewBox="0 0 100 100" id="kanji-svg">
+        <!-- 4 Guratan Kanji Mizu (水) - Guratan 1, 3, dan 4 Saling Menyentuh -->
+        <path id="p1" d="M52,8 L52,88 L38,78" />           <!-- 1: Vertikal pusat + kail -->
+        
+        <!-- p2 memiliki jarak terhadap p1 sesuai gambar sumber [1] -->
+        <path id="p2" d="M18,48 C28,45 45,35 45,48 L25,88" /> 
+        
+        <!-- p3 dan p4 menyentuh p1 tepat di titik tengah (x=52) -->
+        <path id="p3" d="M85,25 L52,48" />                 <!-- 3: Kanan atas menyentuh p1 -->
+        <path id="p4" d="M52,48 L88,88" />                 <!-- 4: Kanan bawah menyentuh p1 -->
+
+        <!-- Penempatan nomor urutan agar selalu kelihatan jelas -->
+        <text x="44" y="10" id="n1">1</text>
+        <text x="11" y="48" id="n2">2</text>
+        <text x="72" y="24" id="n3">3</text>
+        <text x="65" y="58" id="n4">4</text>
+    </svg>
+
+    <script>
+        const totalStrokes = 4;
+
+        function animateLoop() {
+            // 1. Reset awal: Sembunyikan semua guratan dan nomor
+            for (let i = 1; i <= totalStrokes; i++) {
+                const path = document.getElementById(`p${i}`);
+                const num = document.getElementById(`n${i}`);
+                const length = path.getTotalLength();
+                
+                path.style.transition = 'none';
+                path.style.strokeDasharray = length;
+                path.style.strokeDashoffset = length;
+                num.classList.remove('show-num');
+            }
+
+            // 2. Jalankan animasi menulis berurutan 1 sampai 4
+            let delay = 300; 
+            for (let i = 1; i <= totalStrokes; i++) {
+                setTimeout(() => {
+                    const path = document.getElementById(`p${i}`);
+                    const num = document.getElementById(`n${i}`);
+                    
+                    num.classList.add('show-num'); 
+                    path.style.transition = 'stroke-dashoffset 0.8s ease-in-out';
+                    path.style.strokeDashoffset = '0';
+                }, delay);
+                
+                delay += 1000; 
+            }
+
+            // 3. Mengulang animasi secara otomatis (looping)
+            setTimeout(animateLoop, delay + 2500);
+        }
+
+        window.onload = animateLoop;
+    </script>
+</body>
+</html>
